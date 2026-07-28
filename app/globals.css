@@ -116,6 +116,7 @@ img {
   gap: 2px;
   padding: 4px;
   border: 1px solid rgba(255, 255, 255, 0.16);
+  margin-left: 8px;
 }
 
 .version-switcher a {
@@ -126,9 +127,7 @@ img {
   letter-spacing: 0.06em;
   white-space: nowrap;
   text-transform: uppercase;
-  transition:
-    background 200ms ease,
-    color 200ms ease;
+  transition: background 200ms ease, color 200ms ease;
 }
 
 .version-switcher a[aria-current="page"] {
@@ -199,9 +198,7 @@ img {
   font-weight: 600;
   letter-spacing: 0.09em;
   text-transform: uppercase;
-  transition:
-    color 250ms ease,
-    transform 250ms ease;
+  transition: color 250ms ease, transform 250ms ease;
 }
 
 .main-nav a::after {
@@ -281,8 +278,7 @@ img {
   position: absolute;
   z-index: 1;
   inset: 0;
-  background:
-    linear-gradient(
+  background: linear-gradient(
       90deg,
       rgba(4, 20, 21, 0.96) 0%,
       rgba(4, 20, 21, 0.85) 42%,
@@ -298,8 +294,10 @@ img {
   z-index: 2;
   inset: 0;
   opacity: 0.18;
-  background-image:
-    linear-gradient(rgba(255, 255, 255, 0.15) 1px, transparent 1px),
+  background-image: linear-gradient(
+      rgba(255, 255, 255, 0.15) 1px,
+      transparent 1px
+    ),
     linear-gradient(90deg, rgba(255, 255, 255, 0.15) 1px, transparent 1px);
   background-size: 90px 90px;
   mask-image: linear-gradient(90deg, black, transparent 65%);
@@ -439,9 +437,7 @@ img {
   font-weight: 700;
   letter-spacing: 0.09em;
   text-transform: uppercase;
-  transition:
-    background 250ms ease,
-    color 250ms ease,
+  transition: background 250ms ease, color 250ms ease,
     transform 250ms var(--ease-premium);
 }
 
@@ -495,9 +491,7 @@ img {
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  transition:
-    border-color 250ms ease,
-    gap 300ms var(--ease-premium);
+  transition: border-color 250ms ease, gap 300ms var(--ease-premium);
 }
 
 .text-link:hover {
@@ -709,8 +703,11 @@ img {
 }
 
 .services-section {
-  background:
-    radial-gradient(circle at 8% 88%, rgba(22, 124, 128, 0.09), transparent 26%),
+  background: radial-gradient(
+      circle at 8% 88%,
+      rgba(22, 124, 128, 0.09),
+      transparent 26%
+    ),
     var(--ivory);
 }
 
@@ -725,8 +722,7 @@ img {
   overflow: hidden;
   border: 1px solid var(--line);
   background: rgba(255, 253, 248, 0.62);
-  transition:
-    transform 500ms var(--ease-premium),
+  transition: transform 500ms var(--ease-premium),
     box-shadow 500ms var(--ease-premium);
 }
 
@@ -756,9 +752,7 @@ img {
 .service-visual img {
   object-fit: cover;
   filter: saturate(0.58) contrast(1.05);
-  transition:
-    transform 900ms var(--ease-premium),
-    filter 500ms ease;
+  transition: transform 900ms var(--ease-premium), filter 500ms ease;
 }
 
 .service-card:hover .service-visual img {
@@ -994,8 +988,7 @@ img {
 .about-visual::after {
   position: absolute;
   inset: 0;
-  background:
-    linear-gradient(180deg, transparent 50%, rgba(6, 26, 28, 0.86)),
+  background: linear-gradient(180deg, transparent 50%, rgba(6, 26, 28, 0.86)),
     rgba(22, 124, 128, 0.12);
   content: "";
 }
@@ -1093,9 +1086,7 @@ img {
   padding: 34px 30px;
   border-right: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
-  transition:
-    background 300ms ease,
-    color 300ms ease;
+  transition: background 300ms ease, color 300ms ease;
 }
 
 .values-grid article:hover {
@@ -1178,9 +1169,7 @@ img {
   object-fit: contain;
   filter: grayscale(1);
   opacity: 0.64;
-  transition:
-    filter 350ms ease,
-    opacity 350ms ease,
+  transition: filter 350ms ease, opacity 350ms ease,
     transform 350ms var(--ease-premium);
 }
 
@@ -1326,9 +1315,7 @@ img {
   background: transparent;
   color: var(--ink);
   font-size: 0.88rem;
-  transition:
-    border-color 250ms ease,
-    background 250ms ease;
+  transition: border-color 250ms ease, background 250ms ease;
 }
 
 .contact-form input,
@@ -1507,9 +1494,7 @@ img {
   background: var(--teal);
   box-shadow: 0 16px 38px rgba(6, 26, 28, 0.3);
   color: var(--white);
-  transition:
-    transform 300ms var(--ease-premium),
-    background 250ms ease;
+  transition: transform 300ms var(--ease-premium), background 250ms ease;
 }
 
 .whatsapp-float:hover {
@@ -1533,8 +1518,7 @@ img {
 [data-reveal] {
   opacity: 0;
   transform: translateY(24px);
-  transition:
-    opacity 680ms var(--ease-premium) var(--delay, 0ms),
+  transition: opacity 680ms var(--ease-premium) var(--delay, 0ms),
     transform 680ms var(--ease-premium) var(--delay, 0ms);
 }
 
@@ -1648,9 +1632,7 @@ img {
     background: rgba(6, 26, 28, 0.98);
     opacity: 0;
     pointer-events: none;
-    transition:
-      max-height 450ms var(--ease-premium),
-      opacity 250ms ease;
+    transition: max-height 450ms var(--ease-premium), opacity 250ms ease;
   }
 
   .main-nav.is-open {
@@ -1865,8 +1847,7 @@ img {
   }
 
   .hero-overlay {
-    background:
-      linear-gradient(
+    background: linear-gradient(
         90deg,
         rgba(4, 20, 21, 0.94),
         rgba(4, 20, 21, 0.58)
