@@ -1,3 +1,5 @@
+/* eslint-disable @next/next/no-html-link-for-pages */
+
 type VersionSwitcherProps = {
   current: "1" | "2";
   className?: string;
@@ -13,15 +15,15 @@ export function VersionSwitcher({
       role="group"
       aria-label="Selecionar versão do site"
     >
-      <Link href="/" aria-current={current === "1" ? "page" : undefined}>
+      <a href="/" aria-current={current === "1" ? "page" : undefined}>
         Versão 1
-      </Link>
-      <Link
+      </a>
+      <a
         href="/versao-2"
         aria-current={current === "2" ? "page" : undefined}
       >
         Versão 2
-      </Link>
+      </a>
     </div>
   );
 }
@@ -93,4 +95,3 @@ export function QuoteFormFields() {
     </>
   );
 }
-import Link from "next/link";
