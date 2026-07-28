@@ -2,132 +2,20 @@
 
 import Image from "next/image";
 import { FormEvent, useEffect, useState } from "react";
-
-const services = [
-  {
-    number: "01",
-    title: "Assessoria Aduaneira",
-    image: "/images/assessoria.webp",
-    alt: "Profissional analisando documentos de comércio exterior",
-    description:
-      "Segurança técnica para conduzir cada etapa regulatória da sua operação de importação ou exportação.",
-    items: [
-      "Desembaraço de importação e exportação",
-      "Classificação fiscal de mercadorias",
-      "Habilitação junto aos órgãos anuentes",
-      "Drawback, regimes especiais e ex-tarifário",
-    ],
-  },
-  {
-    number: "02",
-    title: "Logística Internacional",
-    image: "/images/logistica.webp",
-    alt: "Operação logística internacional em ambiente portuário",
-    description:
-      "Planejamento multimodal para equilibrar prazo, custo e previsibilidade, da coleta à entrega.",
-    items: [
-      "Escolha do modal mais adequado",
-      "Análise de Incoterms e custos",
-      "Gestão de processos door-to-door",
-      "Coletas nacionais e internacionais",
-    ],
-  },
-  {
-    number: "03",
-    title: "Negócios Internacionais",
-    image: "/images/negocios.webp",
-    alt: "Rede global de negócios e conexões internacionais",
-    description:
-      "Inteligência de mercado e uma rede de parceiros para aproximar sua empresa de novas oportunidades.",
-    items: [
-      "Busca por fornecedores internacionais",
-      "Prospecção de clientes e parceiros",
-      "Análises com estatísticas oficiais",
-      "Apoio em negociações multiculturais",
-    ],
-  },
-];
-
-const processSteps = [
-  {
-    number: "01",
-    title: "Planejamento",
-    text: "Entendemos a carga, o mercado e os objetivos da operação.",
-  },
-  {
-    number: "02",
-    title: "Logística",
-    text: "Definimos modal, Incoterm, custos e a rota mais adequada.",
-  },
-  {
-    number: "03",
-    title: "Desembaraço",
-    text: "Coordenamos documentos, órgãos anuentes e procedimentos aduaneiros.",
-  },
-  {
-    number: "04",
-    title: "Entrega",
-    text: "Acompanhamos o processo até a chegada ao destino combinado.",
-  },
-];
-
-const values = [
-  {
-    title: "Comprometimento",
-    text: "Cuidado com os recursos, ativos e objetivos de cada cliente.",
-  },
-  {
-    title: "Flexibilidade",
-    text: "Soluções ajustadas à realidade e às prioridades de cada operação.",
-  },
-  {
-    title: "Excelência",
-    text: "Atendimento dedicado, conhecimento técnico e execução consistente.",
-  },
-  {
-    title: "Ética",
-    text: "Transparência e responsabilidade em todas as relações e condutas.",
-  },
-];
-
-const clients = [
-  {
-    src: "/clients/amigos-do-vinho.webp",
-    alt: "Amigos dos Vinhos",
-  },
-  { src: "/clients/cv-medical.webp", alt: "CV Medical" },
-  { src: "/clients/lupa.webp", alt: "Lupa" },
-  { src: "/clients/sea-river.webp", alt: "Sea River" },
-  { src: "/clients/vinho-e-mare.webp", alt: "Vinho e Maré" },
-  { src: "/clients/visa-fertil.webp", alt: "Visa Fertil" },
-  { src: "/clients/lj-pedro.webp", alt: "LJ Pedro" },
-  { src: "/clients/saje.webp", alt: "SAJE" },
-  { src: "/clients/vermon.webp", alt: "Vermon" },
-  { src: "/clients/che.webp", alt: "CHE" },
-];
-
-const whatsappNumber = "554133857721";
-
-function buildWhatsappUrl(form: HTMLFormElement) {
-  const data = new FormData(form);
-  const name = String(data.get("nome") ?? "").trim();
-  const company = String(data.get("empresa") ?? "").trim();
-  const operation = String(data.get("operacao") ?? "").trim();
-  const message = String(data.get("mensagem") ?? "").trim();
-
-  const text = [
-    "Olá, Marsil! Gostaria de solicitar um orçamento.",
-    "",
-    `Nome: ${name}`,
-    company ? `Empresa: ${company}` : "",
-    `Tipo de operação: ${operation}`,
-    `Necessidade: ${message}`,
-  ]
-    .filter(Boolean)
-    .join("\n");
-
-  return `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(text)}`;
-}
+import {
+  buildDirectWhatsappUrl,
+  buildWhatsappUrl,
+  clients,
+  contact,
+  processSteps,
+  services,
+  values,
+} from "./site-data";
+import {
+  QuoteFormFields,
+  VersionSwitcher,
+  WhatsappIcon,
+} from "./site-shared";
 
 export default function Home() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -250,7 +138,10 @@ export default function Home() {
           <a href="#contato" onClick={closeMenu}>
             Contato
           </a>
+          <VersionSwitcher current="1" className="version-switcher-mobile" />
         </nav>
+
+        <VersionSwitcher current="1" className="version-switcher-desktop" />
 
         <a className="header-cta" href="#contato">
           Solicitar orçamento
@@ -581,13 +472,13 @@ export default function Home() {
               </p>
 
               <div className="contact-details">
-                <a href="tel:+554133857721">
+                <a href={contact.phoneHref}>
                   <small>Telefone</small>
-                  <strong>(41) 3385-7721</strong>
+                  <strong>{contact.phoneDisplay}</strong>
                 </a>
-                <a href="mailto:operacional@marsilcomex.com.br">
+                <a href={`mailto:${contact.email}`}>
                   <small>E-mail</small>
-                  <strong>operacional@marsilcomex.com.br</strong>
+                  <strong>{contact.email}</strong>
                 </a>
                 <div>
                   <small>Endereço</small>
@@ -612,55 +503,11 @@ export default function Home() {
                 <p>Conte sobre a sua operação</p>
               </div>
 
-              <label>
-                <span>Seu nome *</span>
-                <input
-                  name="nome"
-                  type="text"
-                  autoComplete="name"
-                  placeholder="Como podemos chamar você?"
-                  required
-                />
-              </label>
-
-              <label>
-                <span>Empresa</span>
-                <input
-                  name="empresa"
-                  type="text"
-                  autoComplete="organization"
-                  placeholder="Nome da empresa"
-                />
-              </label>
-
-              <label>
-                <span>Tipo de operação *</span>
-                <select name="operacao" defaultValue="" required>
-                  <option value="" disabled>
-                    Selecione uma opção
-                  </option>
-                  <option>Importação</option>
-                  <option>Exportação</option>
-                  <option>Assessoria Aduaneira</option>
-                  <option>Logística Internacional</option>
-                  <option>Negócios Internacionais</option>
-                  <option>Outro</option>
-                </select>
-              </label>
-
-              <label>
-                <span>Como podemos ajudar? *</span>
-                <textarea
-                  name="mensagem"
-                  rows={4}
-                  placeholder="Descreva sua necessidade, origem, destino ou prazo."
-                  required
-                />
-              </label>
+              <QuoteFormFields />
 
               <button className="button button-copper" type="submit">
+                <WhatsappIcon className="whatsapp-icon" />
                 Continuar no WhatsApp
-                <span aria-hidden="true">↗</span>
               </button>
               <p className="form-note">
                 Nenhum dado é armazenado neste site.
@@ -682,7 +529,7 @@ export default function Home() {
               <span>Base operacional</span>
               <strong>Curitiba — Paraná</strong>
               <a
-                href="https://www.google.com/maps/search/?api=1&query=Av.%20Marechal%20Mascarenhas%20de%20Moraes%201229%20Curitiba%20PR"
+                href={contact.mapUrl}
                 target="_blank"
                 rel="noreferrer"
               >
@@ -691,7 +538,7 @@ export default function Home() {
             </div>
             <iframe
               title="Localização da Marsil em Curitiba"
-              src="https://www.google.com/maps?q=Av.%20Marechal%20Mascarenhas%20de%20Moraes%201229%2C%20Curitiba%2C%20PR&output=embed"
+              src={contact.mapEmbed}
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
             />
@@ -723,10 +570,8 @@ export default function Home() {
             <a href="#contato">Contato</a>
           </nav>
           <div className="footer-contact">
-            <a href="tel:+554133857721">(41) 3385-7721</a>
-            <a href="mailto:operacional@marsilcomex.com.br">
-              operacional@marsilcomex.com.br
-            </a>
+            <a href={contact.phoneHref}>{contact.phoneDisplay}</a>
+            <a href={`mailto:${contact.email}`}>{contact.email}</a>
           </div>
         </div>
         <div className="page-shell footer-bottom">
@@ -737,14 +582,12 @@ export default function Home() {
 
       <a
         className="whatsapp-float"
-        href={`https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
-          "Olá, Marsil! Gostaria de conversar sobre uma operação de comércio exterior.",
-        )}`}
+        href={buildDirectWhatsappUrl()}
         target="_blank"
         rel="noreferrer"
         aria-label="Falar com a Marsil pelo WhatsApp"
       >
-        <span>WA</span>
+        <WhatsappIcon className="whatsapp-float-icon" />
         <small>Fale conosco</small>
       </a>
     </>
