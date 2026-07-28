@@ -15,13 +15,22 @@ Site institucional da Marsil com duas propostas visuais:
 npm install
 npm run dev
 npm run build
+npm start
 ```
 
 ## Comandos
 
-- `npm run dev`: start local development
-- `npm run build`: gerar a versão de produção local
+- `npm run dev`: iniciar o desenvolvimento local com Next.js
+- `npm run build`: gerar a versão de produção para a Vercel
+- `npm start`: executar localmente o build de produção
 - `npm test`: validar as duas rotas
 - `npm run lint`: verificar a qualidade do código
 
-O projeto não depende de banco de dados, autenticação ou hospedagem do Sites.
+## Publicação na Vercel
+
+- Framework Preset: `Next.js`
+- Build Command: `npm run build`
+- Output Directory: padrão do framework (não preencher)
+- Node.js: `22.x`
+
+O projeto não depende de banco de dados ou autenticação.

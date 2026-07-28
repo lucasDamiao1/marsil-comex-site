@@ -1410,7 +1410,6 @@ img {
   height: 100%;
   min-height: 390px;
   border: 0;
-  filter: grayscale(1) contrast(0.9) invert(0.88) hue-rotate(140deg);
 }
 
 .site-footer {
