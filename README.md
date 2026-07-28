@@ -7,7 +7,7 @@ Site institucional da Marsil com duas propostas visuais:
 
 ## Prerequisites
 
-- Node.js `>=22.13.0`
+- Node.js `22.x`
 
 ## Quick Start
 

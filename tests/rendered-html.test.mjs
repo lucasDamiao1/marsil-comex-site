@@ -95,6 +95,18 @@ test("server-renders the Marsil institutional page", async () => {
   assert.match(html, /Logística Internacional/);
   assert.match(html, /Negócios Internacionais/);
   assert.match(html, /Solicitar orçamento/);
+  assert.match(html, /data-testid="quote-form"/);
+  assert.match(html, /name="nome"/);
+  assert.match(html, /name="operacao"/);
+  assert.match(html, /name="mensagem"/);
+  assert.match(html, /wa\.me\/554133857721/);
+  assert.match(html, /google\.com\/maps/);
+  assert.match(html, /hero-port-pexels\.jpg/);
+  assert.match(
+    html,
+    /<link rel="canonical" href="https:\/\/marsilcomex\.com\.br\/?"/,
+  );
+  assert.match(html, /https:\/\/marsilcomex\.com\.br\/og\.png/);
   assert.doesNotMatch(html, /codex-preview|Your site is taking shape/i);
 });
 
@@ -110,6 +122,8 @@ test("server-renders the clean presentation on its own route", async () => {
   assert.match(html, /Ver detalhes/);
   assert.match(html, /Continuar no WhatsApp/);
   assert.match(html, /data-testid="quote-form-v2"/);
+  assert.match(html, /google\.com\/maps/);
+  assert.match(html, /hero-port-pexels\.jpg/);
 });
 
 test("keeps the version selector and WhatsApp branding on version one", async () => {
@@ -122,7 +136,7 @@ test("keeps the version selector and WhatsApp branding on version one", async ()
   assert.doesNotMatch(html, />WA</);
 });
 
-test("keeps the project clean and ready for native Next.js", async () => {
+test("keeps the project configured for native Next.js on Vercel", async () => {
   const [page, layout, packageJson] = await Promise.all([
     readFile(new URL("../app/page.tsx", import.meta.url), "utf8"),
     readFile(new URL("../app/layout.tsx", import.meta.url), "utf8"),
@@ -131,14 +145,12 @@ test("keeps the project clean and ready for native Next.js", async () => {
 
   assert.doesNotMatch(page, /_sites-preview|SkeletonPreview/);
   assert.doesNotMatch(layout, /Starter Project|codex-preview/);
-  assert.doesNotMatch(
-    packageJson,
-    /react-loading-skeleton|vinext|cloudflare|wrangler/i,
-  );
+  assert.doesNotMatch(packageJson, /react-loading-skeleton/);
   assert.match(packageJson, /"build": "next build"/);
+  assert.match(packageJson, /"node": "22\.x"/);
+  assert.match(layout, /VERCEL_PROJECT_PRODUCTION_URL/);
+  assert.doesNotMatch(layout, /next\/headers|generateMetadata/);
   await assert.rejects(
     access(new URL("../app/_sites-preview", templateRoot)),
   );
-  await assert.rejects(access(new URL("../vite.config.ts", templateRoot)));
-  await assert.rejects(access(new URL("../worker/index.ts", templateRoot)));
 });
